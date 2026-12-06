@@ -1,60 +1,93 @@
-# AI Admissibility
+# Independent verification of Feng2026b for the Erdős minimum overlap problem
 
-AI Admissibility is an external pre-execution admission boundary for AI-driven workflows, authority-bearing agents, MCP/tool access, CI/CD jobs, cloud identity flows, and other high-impact automation.
+Kairui Feng's construction gives **C(1b) < 0.380855629031502489**. We independently recomputed the maximum overlap from Feng's published data. The construction and the bound are due to Feng.
 
-It is not a scanner, monitor, audit log, or self-authorizing chatbot guardrail.
+See [problem 1b in Terence Tao's registry](https://teorth.github.io/optimizationproblems/constants/1b.html) and [submission #565](https://github.com/teorth/optimizationproblems/issues/565).
 
-**No Admission = No Execution.**
+## Result
 
-The core question is:
+Both programs evaluated the maximum over 4,816,895 grid shifts. They returned the same reduced fraction and a maximizing index of **k = +780144**.
 
-**Should this actor, with this intent, in this current context, receive authority to act?**
+```text
+M = 28664718063427003272977060178822533352377 / 75264000000000000000000000000000000000000
+0.380855629031502488 < M < 0.380855629031502489
+```
 
-## Canonical public surface
+The inequalities follow by integer cross-multiplication. The upper endpoint is a valid upper bound for the constant. The lower endpoint is too small for this certificate. Another construction could give a smaller maximum.
 
-Official site: https://ai-admissibility.com/
+## Reproduce the calculation
 
-The website and GitHub repositories are public showcase, documentation, proof, and demonstration surfaces.
+Use 64-bit CPython 3.11 or later. Both programs use only the standard library. Allow roughly 10–15 seconds per program on a comparable machine. Runtime varies by hardware.
 
-They are **not** used as commercial checkout infrastructure, credential issuers, hosted customer runtime, or customer production execution surfaces.
+1. Download [Feng's certificate](https://raw.githubusercontent.com/kelvinfkr/erdos-min-overlap-certificate/74a3f1404629d5185744bf67c9871e7ada2cdcc9/tao1b-auto8/c1b_n2408448_lp_auto8.i64le.gz) from the [source repository at the pinned commit](https://github.com/kelvinfkr/erdos-min-overlap-certificate/tree/74a3f1404629d5185744bf67c9871e7ada2cdcc9). Save it beside the programs, still compressed.
+2. Check the file size and SHA-256 against the values below. Stop if either differs.
 
-## Public repositories
+```text
+Commit   74a3f1404629d5185744bf67c9871e7ada2cdcc9
+File     c1b_n2408448_lp_auto8.i64le.gz
+Bytes    5801003
+SHA-256  b8a792bd6e99e391babcc16a325b04af752eadc42724ebfec8b1c2a230a90358
+```
 
-- **AI Admissibility Boundary** — architecture / proof / evaluation material:  
-  https://github.com/pinfloyd/ai-admissibility-boundary
-- **AI Admissibility Action** — current public GitHub Marketplace evaluation Action:  
-  https://github.com/pinfloyd/ai-admissibility-action
-- **cnp-action** — compatibility workflow slug retained for existing references; not the canonical repository for new evaluation installs:  
-  https://github.com/pinfloyd/cnp-action
-- **Agent + Boundary Demo** — bounded demonstration material, not production runtime:  
-  https://github.com/pinfloyd/ai-admissibility-agent-boundary-demo
-- **Hosted Authority reference package** — historical engineering / reference material, not the canonical installed runtime:  
-  https://github.com/pinfloyd/ai-admissibility-hosted-authority
+```sh
+python -c "import hashlib, pathlib; data = pathlib.Path('c1b_n2408448_lp_auto8.i64le.gz').read_bytes(); print(len(data), hashlib.sha256(data).hexdigest())"
+```
 
-## Current public status
+3. Run this command from the directory containing the files.
 
-The canonical installed boundary is represented publicly through the official site and controlled demonstration paths. Public GitHub Actions are evaluation surfaces; they do not provide a customer-specific production no-bypass guarantee or a generally open authority endpoint.
+```sh
+python verify_a.py feng_header.txt c1b_n2408448_lp_auto8.i64le.gz
+```
 
-## Collaboration
+For the second implementation, replace `verify_a.py` with `verify_b.py`. Both should exit with code 0 and print one line containing the numerator, denominator and signed grid index.
 
-For collaboration, research, integration, or deployment discussions:
+```text
+28664718063427003272977060178822533352377 75264000000000000000000000000000000000000 780144
+```
 
-**governance@ai-admissibility.com**
+The header contains `2408448 1000000000000000000` followed by a single LF. After decompression, the file contains N signed 64-bit little-endian integers. Both programs check the count, the range 0 ≤ qᵢ ≤ D and the normalization 2Σqᵢ = ND, with N = 2,408,448 and D = 10¹⁸.
 
-The public website and GitHub repositories remain demonstration surfaces; any real-world commercial or production arrangement is handled separately from them.
+## Why the finite calculation suffices
 
-## Platform-native policy vs external admission
+Take measurable functions f and g on [−1, 1] with values in [0, 1], f + g = 1 and ∫f = 1. Extend both by zero outside the interval. Define
 
-Pre-run policy is necessary. External admission is the stronger boundary.
+```text
+H(x) = ∫ from −1 to 1 of f(t) g(t + x) dt
+M    = max H(x) over −2 ≤ x ≤ 2
+C(1b)  = inf M over all admissible pairs (f, g).
+```
 
-Platform-native controls improve the executor. External admission separates execution from authority.
+One admissible pair therefore proves C(1b) ≤ M. Divide [−1, 1] into N cells of width h = 2/N. Set f = qᵢ/D and g = 1 − f on cell i, indexed from 0. The normalization gives ∫f = 2Σqᵢ/(ND) = 1.
 
-If execution can proceed without an external allow decision, the system has policy, but not external admission authority.
+Let b[j] = D − q[j] for 0 ≤ j < N and zero elsewhere. With the sign convention g(t + x), a positive grid shift k pairs cell i with cell i + k.
 
-**Surrogate Boundary Test:** Can execution proceed without an external allow decision?
+```text
+T(k)  = Σ over i = 0,…,N−1 of q[i] b[i + k]
+H(kh) = 2T(k) / (ND²)
+```
 
-Learn more:
-- https://ai-admissibility.com/platform-native-policy/
-- https://ai-admissibility.com/external-admission-authority/
-- https://ai-admissibility.com/surrogate-boundary-test/
-- https://ai-admissibility.com/canonical-terms/
+For x = (k + θ)h with 0 ≤ θ ≤ 1, the two overlap lengths in each cell are (1 − θ)h and θh. Summing gives
+
+```text
+H((k + θ)h) = (1 − θ)H(kh) + θH((k + 1)h).
+```
+
+This interpolation cannot exceed the larger endpoint value. At x = ±2 the supports meet at most at one point, so H(±2) = 0. Since Σₖ T(k) = (ND/2)² > 0, the 2N − 1 shifts from 1 − N through N − 1 suffice. Each program returns the smallest maximizing k.
+
+## Exact arithmetic and checks
+
+The two programs were written independently using the same mathematical method. Each packs q and b into decimal blocks, reversing one sequence. The programs differ in which sequence they reverse. Multiplication yields one correlation per block. Each coefficient is at most DΣqᵢ = ND²/2, strictly below the block base. No carry can cross a block boundary.
+
+For block width w, the full product fits in w(2N − 1) digits. Both programs set the precision and exponent limit accordingly and enable the `Inexact` and `Rounded` traps during multiplication. They scan the blocks in opposite directions and reduce the final fraction by the integer greatest common divisor.
+
+Multi-stage testing included exhaustive comparisons on small inputs. The final test suite accepted both verifiers and rejected all 15 deliberately incorrect programs. Both verifiers also passed a withheld test with the same N and D as Feng's certificate and a different answer. Source review found no hard-coded Feng result or certificate-specific shortcut.
+
+## AI assistance and human verification
+
+OpenAI Codex agents wrote both programs under human supervision. An independent AI auditor reviewed the mathematical argument and the recorded numerical result. That review did not include a separate full recomputation by the auditor.
+
+**Final human run by pinfloyd — pending.**
+
+## License
+
+The [MIT License](LICENSE) covers the verification code. Feng's certificate is distributed separately by its author.
