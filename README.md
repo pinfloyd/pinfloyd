@@ -70,4 +70,4 @@ UMC independently recomputed two upper bounds for the Erdős minimum overlap pro
 | Result and author | Verification by UMC | Registry discussion |
 |---|---|---|
 | Feng2026b · Kairui Feng | [Exact replay and code](https://github.com/pinfloyd/erdos-1b-replay) | [#565](https://github.com/teorth/optimizationproblems/pull/565) |
-| Sam2026i · J. P. Samar | [Exact replay and code](https://github.com/pinfloyd/erdos-1b-replay/tree/main/sam2026i) | [#598](https://github.com/teorth/optimizationproblems/pull/598) |
+| Samar's upper bound 0.380855628332932095 (N = 4,816,896), submitted in #598 | [Exact replay and code](https://github.com/pinfloyd/erdos-1b-replay/tree/main/samar-n4816896) | [#598](https://github.com/teorth/optimizationproblems/pull/598) |
