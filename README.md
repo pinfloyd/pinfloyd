@@ -1,3 +1,5 @@
+**Also by pinfloyd: UMC** — independent verification of record results. [See below](#umc--independent-verification-of-record-results)
+
 # AI Admissibility
 
 AI Admissibility is an external pre-execution admission boundary for AI-driven workflows, authority-bearing agents, MCP/tool access, CI/CD jobs, cloud identity flows, and other high-impact automation.
@@ -58,3 +60,14 @@ Learn more:
 - https://ai-admissibility.com/external-admission-authority/
 - https://ai-admissibility.com/surrogate-boundary-test/
 - https://ai-admissibility.com/canonical-terms/
+
+## UMC — independent verification of record results
+
+I developed and own UMC. The system checks AI-generated work against independent calculations. AI coding agents execute tasks within UMC. The linked reports describe their use and the scope of each check.
+
+UMC independently recomputed two upper bounds for the Erdős minimum overlap problem from the authors' published data.
+
+| Result and author | Verification by UMC | Registry discussion |
+|---|---|---|
+| Feng2026b · Kairui Feng | [Exact replay and code](https://github.com/pinfloyd/erdos-1b-replay) | [#565](https://github.com/teorth/optimizationproblems/pull/565) |
+| Sam2026i · J. P. Samar | [Exact replay and code](https://github.com/pinfloyd/erdos-1b-replay/tree/main/sam2026i) | [#598](https://github.com/teorth/optimizationproblems/pull/598) |
